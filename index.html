@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Программный сбой — Архив и проекты ВГТРК</title>
+  <title>Архив и проекты ВГТРК</title>
   <style>
     :root {
       --bg-color: #0b0f19;
       --card-bg: #141b2d;
+      --card-hover: #1c263f;
       --accent-blue: #1e78ff;
       --accent-red: #e62e2e;
       --text-main: #ffffff;
@@ -19,129 +20,304 @@
 
     body {
       background-color: var(--bg-color);
-      background-image: radial-gradient(circle at 50% 20%, #1b2238 0%, #0b0f19 70%);
+      background-image: radial-gradient(circle at 50% 0%, #17233c 0%, #0b0f19 65%);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 20px;
     }
 
-    .container {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      max-width: 560px;
+    header {
       width: 100%;
-      padding: 36px 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .top-bar {
+      max-width: 1100px;
+      padding: 24px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .logo { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; }
-    .logo-blue { background: linear-gradient(135deg, #2a85ff, #0052cc); padding: 3px 8px; border-radius: 4px; }
-    .logo-red { background: linear-gradient(135deg, #ff4b4b, #b30000); padding: 3px 8px; border-radius: 4px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; }
+    .logo-blue { background: linear-gradient(135deg, #2a85ff, #0052cc); padding: 4px 10px; border-radius: 4px; }
+    .logo-red { background: linear-gradient(135deg, #ff4b4b, #b30000); padding: 4px 10px; border-radius: 4px; }
 
-    .status-badge {
-      background: rgba(230, 46, 46, 0.15);
-      color: #ff6b6b;
-      border: 1px solid rgba(230, 46, 46, 0.35);
-      padding: 5px 12px;
+    .counter {
+      color: var(--text-muted);
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .lead {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-
-    .details {
-      background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
     }
 
-    .details h3 {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #66a3ff;
-      margin-bottom: 10px;
-    }
+    main { width: 100%; max-width: 1100px; padding: 45px 20px; flex: 1; }
 
-    .details ul {
-      list-style: none;
+    .hero { text-align: center; margin-bottom: 35px; }
+    h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .hero p { color: var(--text-muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
+
+    /* Панель фильтров */
+    .filters {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      font-size: 14px;
-      color: #d0d7e5;
-      line-height: 1.4;
+      margin-bottom: 35px;
     }
 
-    .details li strong {
-      color: #ffffff;
-    }
-
-    .error-code {
-      font-family: monospace;
-      font-size: 12px;
+    .filter-btn {
+      background: var(--card-bg);
       color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 15px rgba(30, 120, 255, 0.35);
+    }
+
+    /* Сетка галереи */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .item.hidden {
+      display: none;
+    }
+
+    .item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(30, 120, 255, 0.5);
+    }
+
+    .item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .item-info {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-info h3 { font-size: 18px; margin-bottom: 4px; }
+    .item-info span { color: var(--text-muted); font-size: 13px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #a8b5cc;
+    }
+
+    /* Окно просмотра */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      gap: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 90%; max-height: 78vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-download {
+      background: var(--accent-blue);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    footer {
+      width: 100%;
       text-align: center;
-      padding-top: 16px;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
       border-top: 1px solid var(--border-color);
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="top-bar">
-      <div class="logo">
-        <span class="logo-blue">ВГТРК</span>
-        <span class="logo-red">АРХИВ</span>
+  <header>
+    <div class="logo">
+      <span class="logo-blue">ВГТРК</span>
+      <span class="logo-red">АРХИВ</span>
+    </div>
+    <div class="counter" id="counter">Показано: 5</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Коллекция заставок ВГТРК</h1>
+      <p>Выберите телеканал для фильтрации или нажмите на карточку, чтобы открыть и скачать оригинал.</p>
+    </section>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterItems('all', this)">Все каналы</button>
+      <button class="filter-btn" onclick="filterItems('r1', this)">Россия 1</button>
+      <button class="filter-btn" onclick="filterItems('r24', this)">Россия 24</button>
+      <button class="filter-btn" onclick="filterItems('rk', this)">Россия К</button>
+      <button class="filter-btn" onclick="filterItems('rtr', this)">РТР / Планета</button>
+    </div>
+
+    <section class="gallery" id="gallery">
+      <div class="item" data-channel="r1" onclick="openModal('Screenshot 2026-12-26 203200.png')">
+        <img src="Screenshot 2026-12-26 203200.png" alt="Россия 1">
+        <div class="item-info">
+          <div>
+            <h3>Россия 1</h3>
+            <span>Рекламная заставка · 4:3</span>
+          </div>
+          <span class="tag">2010</span>
+        </div>
       </div>
-      <div class="status-badge">● ПРОГРАММНЫЙ СБОЙ</div>
-    </div>
 
-    <h1>Временная ошибка загрузки медиафайлов</h1>
-    <p class="lead">Приносим извинения: сейчас галерея заставок временно недоступна из-за технического сбоя при обновлении структуры сайта.</p>
+      <div class="item" data-channel="r24" onclick="openModal('Screenshot 2026-12-26 203307.png')">
+        <img src="Screenshot 2026-12-26 203307.png" alt="Россия 24">
+        <div class="item-info">
+          <div>
+            <h3>Россия 24</h3>
+            <span>Рекламная заставка · 4:3</span>
+          </div>
+          <span class="tag">2010</span>
+        </div>
+      </div>
 
-    <div class="details">
-      <h3>Что произошло</h3>
-      <ul>
-        <li><strong>Ошибка путей к изображениям:</strong> После обновления интерфейса часть графических файлов потеряла привязку к каталогу на сервере.</li>
-        <li><strong>Синхронизация репозитория:</strong> Идёт повторная сборка статических ресурсов на стороне GitHub Pages.</li>
-        <li><strong>Ваши действия:</strong> Ничего делать не нужно — работа архива будет восстановлена сразу после исправления путей.</li>
-      </ul>
-    </div>
+      <div class="item" data-channel="rk" onclick="openModal('Screenshot 2026-12-26 203325.png')">
+        <img src="Screenshot 2026-12-26 203325.png" alt="Россия К">
+        <div class="item-info">
+          <div>
+            <h3>Россия К</h3>
+            <span>Рекламная заставка · 4:3</span>
+          </div>
+          <span class="tag">2010</span>
+        </div>
+      </div>
 
-    <div class="error-code">
-      Код состояния: ERR_ASSET_SYNC_FAILED · Обновлено 26.12.2026
+      <div class="item" data-channel="rtr" onclick="openModal('planeta_rtr.png')">
+        <img src="planeta_rtr.png" alt="Планета РТР">
+        <div class="item-info">
+          <div>
+            <h3>Планета РТР</h3>
+            <span>Рекламная заставка · 4:3</span>
+          </div>
+          <span class="tag">2010</span>
+        </div>
+      </div>
+
+      <div class="item" data-channel="rtr" onclick="openModal('planeta rtr.png')">
+        <img src="planeta rtr.png" alt="Planeta RTR">
+        <div class="item-info">
+          <div>
+            <h3>Planeta RTR</h3>
+            <span>Международная версия · 4:3</span>
+          </div>
+          <span class="tag">2010</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" onclick="if(event.target === this) closeModal()">
+    <img id="modalImg" src="" alt="Просмотр">
+    <div class="modal-actions">
+      <a id="downloadBtn" class="btn-download" href="" download>⬇ Скачать картинку</a>
+      <button class="btn-close" onclick="closeModal()">Закрыть</button>
     </div>
   </div>
+
+  <footer>
+    © 2026 Архив и проекты ВГТРК · GitHub Pages
+  </footer>
+
+  <script>
+    function filterItems(channel, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const items = document.querySelectorAll('.item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        if (channel === 'all' || item.dataset.channel === channel) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('counter').textContent = 'Показано: ' + visibleCount;
+    }
+
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('downloadBtn').href = src;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+  </script>
 
 </body>
 </html>
