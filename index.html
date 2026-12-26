@@ -329,5 +329,40 @@
   <script>
     function filterItems(channel, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      btn.classList.add('active');      const notice = document.getElementById('regionNotice');
+      if (channel === 'region') {
+        notice.classList.add('visible');
+      } else {
+        notice.classList.remove('visible');
+      }
+
+      const items = document.querySelectorAll('.item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        if (channel === 'all' || item.dataset.channel === channel) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('counter').textContent = 'Показано: ' + visibleCount;
+    }
+
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('downloadBtn').href = src;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
+
 
