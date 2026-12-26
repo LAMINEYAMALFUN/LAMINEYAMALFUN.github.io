@@ -9,31 +9,24 @@
       --bg-color: #0b0f19;
       --card-bg: #141b2d;
       --card-hover: #1c263f;
-      --accent-blue: #1e78ff;
-      --accent-red: #e62e2e;
       --text-main: #ffffff;
       --text-muted: #8e9bb0;
       --border-color: rgba(255, 255, 255, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-color);
       background-image: radial-gradient(circle at 50% 0%, #17233c 0%, #0b0f19 65%);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* Шапка сайта */
     header {
       width: 100%;
       max-width: 1100px;
@@ -44,141 +37,61 @@
       border-bottom: 1px solid var(--border-color);
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.5px;
-    }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; }
+    .logo-blue { background: linear-gradient(135deg, #2a85ff, #0052cc); padding: 4px 10px; border-radius: 4px; }
+    .logo-red { background: linear-gradient(135deg, #ff4b4b, #b30000); padding: 4px 10px; border-radius: 4px; }
 
-    .logo-blue {
-      background: linear-gradient(135deg, #2a85ff, #0052cc);
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
+    main { width: 100%; max-width: 1100px; padding: 50px 20px; flex: 1; }
 
-    .logo-red {
-      background: linear-gradient(135deg, #ff4b4b, #b30000);
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
+    .hero { text-align: center; margin-bottom: 45px; }
+    h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .hero p { color: var(--text-muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
 
-    nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 15px;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--text-main);
-    }
-
-    /* Главный блок */
-    main {
-      width: 100%;
-      max-width: 1100px;
-      padding: 60px 20px;
-      flex: 1;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(30, 120, 255, 0.15);
-      color: #66a3ff;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      border: 1px solid rgba(30, 120, 255, 0.3);
-    }
-
-    h1 {
-      font-size: 40px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      letter-spacing: -0.5px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 17px;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
-
-    /* Сетка карточек */
-    .grid {
+    .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
     }
 
-    .card {
+    .item {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      padding: 26px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
     }
 
-    .card:hover {
+    .item:hover {
       transform: translateY(-4px);
-      background: var(--card-hover);
-      border-color: rgba(30, 120, 255, 0.4);
+      border-color: rgba(30, 120, 255, 0.5);
     }
 
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
+    .item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .item-info { padding: 16px 20px; }
+    .item-info h3 { font-size: 18px; margin-bottom: 4px; }
+    .item-info span { color: var(--text-muted); font-size: 13px; }
+
+    /* Модальное окно для просмотра на весь экран */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
       justify-content: center;
-      font-size: 22px;
-      margin-bottom: 18px;
-    }
-
-    .card h3 {
-      font-size: 19px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    .card-link {
-      color: #4d94ff;
-      font-size: 14px;
-      font-weight: 600;
-      display: flex;
       align-items: center;
-      gap: 6px;
+      z-index: 1000;
+      padding: 20px;
     }
+    .modal.open { display: flex; }
+    .modal img { max-width: 90%; max-height: 85vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
 
     footer {
       width: 100%;
@@ -188,11 +101,6 @@
       font-size: 13px;
       border-top: 1px solid var(--border-color);
     }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 28px; }
-      header { flex-direction: column; gap: 16px; }
-    }
   </style>
 </head>
 <body>
@@ -200,55 +108,73 @@
   <header>
     <div class="logo">
       <span class="logo-blue">ВГТРК</span>
-      <span class="logo-red">ТВ</span>
+      <span class="logo-red">АРХИВ</span>
     </div>
-    <nav>
-      <a href="#archive">Архив</a>
-      <a href="#channels">Каналы</a>
-      <a href="#about">О проекте</a>
-    </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="badge">Обновлённая версия</div>
-      <h1>Коллекция и проекты ВГТРК</h1>
-      <p>Добро пожаловать на обновлённый портал. Выберите нужный раздел в меню ниже, чтобы перейти к материалам.</p>
+      <h1>Коллекция заставок ВГТРК</h1>
+      <p>Подборка рекламных и эфирных плашек телеканалов холдинга. Нажмите на карточку, чтобы открыть крупнее.</p>
     </section>
 
-    <section class="grid" id="archive">
-      <a href="#" class="card">
-        <div>
-          <div class="card-icon">📺</div>
-          <h3>Архив заставок</h3>
-          <p>Подборка классических межпрограммных и рекламных заставок разных лет.</p>
+    <section class="gallery">
+      <div class="item" onclick="openModal('rossiya1.png')">
+        <img src="rossiya1.png" alt="Россия 1">
+        <div class="item-info">
+          <h3>Россия 1</h3>
+          <span>Рекламная заставка · 4:3</span>
         </div>
-        <div class="card-link">Открыть раздел →</div>
-      </a>
+      </div>
 
-      <a href="#" class="card">
-        <div>
-          <div class="card-icon">🕒</div>
-          <h3>Эфирные часы</h3>
-          <p>Интерактивные часы в стилистике телеканалов «Россия 1» и «Вести».</p>
+      <div class="item" onclick="openModal('rossiya24.png')">
+        <img src="rossiya24.png" alt="Россия 24">
+        <div class="item-info">
+          <h3>Россия 24</h3>
+          <span>Рекламная заставка · 4:3</span>
         </div>
-        <div class="card-link">Открыть раздел →</div>
-      </a>
+      </div>
 
-      <a href="#" class="card">
-        <div>
-          <div class="card-icon">📡</div>
-          <h3>Региональные ГТРК</h3>
-          <p>Оформление и логотипы региональных филиалов телерадиокомпании.</p>
+      <div class="item" onclick="openModal('rossiyak.png')">
+        <img src="rossiyak.png" alt="Россия К">
+        <div class="item-info">
+          <h3>Россия К</h3>
+          <span>Рекламная заставка · 4:3</span>
         </div>
-        <div class="card-link">Открыть раздел →</div>
-      </a>
+      </div>
+
+      <div class="item" onclick="openModal('planeta_rtr.png')">
+        <img src="planeta_rtr.png" alt="Планета РТР">
+        <div class="item-info">
+          <h3>Планета РТР</h3>
+          <span>Рекламная заставка · 4:3</span>
+        </div>
+      </div>
+
+      <div class="item" onclick="openModal('planeta_rtr_en.png')">
+        <img src="planeta_rtr_en.png" alt="Planeta RTR">
+        <div class="item-info">
+          <h3>Planeta RTR</h3>
+          <span>Международная версия · 4:3</span>
+        </div>
+      </div>
     </section>
   </main>
 
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="Просмотр">
+  </div>
+
   <footer>
-    © 2026 Фанатский проект · Размещено на GitHub Pages
+    © 2026 Архив и проекты ВГТРК · GitHub Pages
   </footer>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modal').classList.add('open');
+    }
+  </script>
 
 </body>
 </html>
