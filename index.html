@@ -58,13 +58,12 @@
     h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
     .hero p { color: var(--text-muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
 
-    /* Панель фильтров */
     .filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 35px;
+      margin-bottom: 30px;
     }
 
     .filter-btn {
@@ -79,11 +78,7 @@
       transition: all 0.2s ease;
     }
 
-    .filter-btn:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
+    .filter-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.25); }
     .filter-btn.active {
       background: var(--accent-blue);
       color: #fff;
@@ -91,7 +86,41 @@
       box-shadow: 0 4px 15px rgba(30, 120, 255, 0.35);
     }
 
-    /* Сетка галереи */
+    .btn-beta {
+      background: rgba(255, 184, 0, 0.2);
+      color: #ffca28;
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .filter-btn.active .btn-beta {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .region-notice {
+      display: none;
+      background: rgba(30, 120, 255, 0.1);
+      border: 1px solid rgba(30, 120, 255, 0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      align-items: center;
+      gap: 14px;
+      color: #d0d7e5;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .region-notice.visible { display: flex; }
+    .region-notice strong { color: #66a3ff; display: block; margin-bottom: 2px; }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -107,14 +136,8 @@
       cursor: pointer;
     }
 
-    .item.hidden {
-      display: none;
-    }
-
-    .item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(30, 120, 255, 0.5);
-    }
+    .item.hidden { display: none; }
+    .item:hover { transform: translateY(-4px); border-color: rgba(30, 120, 255, 0.5); }
 
     .item img {
       width: 100%;
@@ -143,7 +166,6 @@
       color: #a8b5cc;
     }
 
-    /* Окно просмотра */
     .modal {
       display: none;
       position: fixed;
@@ -158,11 +180,7 @@
     }
     .modal.open { display: flex; }
     .modal img { max-width: 90%; max-height: 78vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
-
-    .modal-actions {
-      display: flex;
-      gap: 12px;
-    }
+    .modal-actions { display: flex; gap: 12px; }
 
     .btn-download {
       background: var(--accent-blue);
@@ -201,7 +219,7 @@
       <span class="logo-blue">ВГТРК</span>
       <span class="logo-red">АРХИВ</span>
     </div>
-    <div class="counter" id="counter">Показано: 5</div>
+    <div class="counter" id="counter">Показано: 6</div>
   </header>
 
   <main>
@@ -216,6 +234,15 @@
       <button class="filter-btn" onclick="filterItems('r24', this)">Россия 24</button>
       <button class="filter-btn" onclick="filterItems('rk', this)">Россия К</button>
       <button class="filter-btn" onclick="filterItems('rtr', this)">РТР / Планета</button>
+      <button class="filter-btn" onclick="filterItems('region', this)">Регионы (ГТРК) <span class="btn-beta">БЕТА</span></button>
+    </div>
+
+    <div class="region-notice" id="regionNotice">
+      <span style="font-size: 22px;">🛠️</span>
+      <div>
+        <strong>Региональный раздел находится в бета-тестировании</strong>
+        Сейчас здесь опубликована первая заставка — ГТРК «Санкт-Петербург». Остальные региональные филиалы ВГТРК будут добавляться постепенно.
+      </div>
     </div>
 
     <section class="gallery" id="gallery">
@@ -273,6 +300,17 @@
           <span class="tag">2010</span>
         </div>
       </div>
+
+      <div class="item" data-channel="region" onclick="openModal('Screenshot 2026-12-26 211840.png')">
+        <img src="Screenshot 2026-12-26 211840.png" alt="ГТРК Санкт-Петербург">
+        <div class="item-info">
+          <div>
+            <h3>ГТРК «Санкт-Петербург»</h3>
+            <span>Региональная врезка · 4:3</span>
+          </div>
+          <span class="tag">ГТРК</span>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -293,31 +331,3 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const items = document.querySelectorAll('.item');
-      let visibleCount = 0;
-
-      items.forEach(item => {
-        if (channel === 'all' || item.dataset.channel === channel) {
-          item.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-
-      document.getElementById('counter').textContent = 'Показано: ' + visibleCount;
-    }
-
-    function openModal(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('downloadBtn').href = src;
-      document.getElementById('modal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal').classList.remove('open');
-    }
-  </script>
-
-</body>
-</html>
