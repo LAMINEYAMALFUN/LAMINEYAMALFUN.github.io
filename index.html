@@ -3,54 +3,252 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сайт на техобслуживании</title>
+  <title>Архив и проекты ВГТРК</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #141b2d;
+      --card-hover: #1c263f;
+      --accent-blue: #1e78ff;
+      --accent-red: #e62e2e;
+      --text-main: #ffffff;
+      --text-muted: #8e9bb0;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 50% 0%, #17233c 0%, #0b0f19 65%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Шапка сайта */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-blue {
+      background: linear-gradient(135deg, #2a85ff, #0052cc);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .logo-red {
+      background: linear-gradient(135deg, #ff4b4b, #b30000);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* Главный блок */
+    main {
+      width: 100%;
+      max-width: 1100px;
+      padding: 60px 20px;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(30, 120, 255, 0.15);
+      color: #66a3ff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(30, 120, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 17px;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Сетка карточек */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 26px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(30, 120, 255, 0.4);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      font-size: 22px;
+      margin-bottom: 18px;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 48px 32px;
-      text-align: center;
-      max-width: 500px;
-      width: 100%;
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
       margin-bottom: 20px;
     }
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 12px;
+
+    .card-link {
+      color: #4d94ff;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    p {
-      color: #94a3b8;
-      line-height: 1.6;
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      header { flex-direction: column; gap: 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">Технические работы</div>
-    <h1>Сайт на техобслуживании</h1>
-    <p>Мы обновляем разделы и настраиваем работу сервиса. Скоро всё снова будет доступно!</p>
-  </div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-blue">ВГТРК</span>
+      <span class="logo-red">ТВ</span>
+    </div>
+    <nav>
+      <a href="#archive">Архив</a>
+      <a href="#channels">Каналы</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Обновлённая версия</div>
+      <h1>Коллекция и проекты ВГТРК</h1>
+      <p>Добро пожаловать на обновлённый портал. Выберите нужный раздел в меню ниже, чтобы перейти к материалам.</p>
+    </section>
+
+    <section class="grid" id="archive">
+      <a href="#" class="card">
+        <div>
+          <div class="card-icon">📺</div>
+          <h3>Архив заставок</h3>
+          <p>Подборка классических межпрограммных и рекламных заставок разных лет.</p>
+        </div>
+        <div class="card-link">Открыть раздел →</div>
+      </a>
+
+      <a href="#" class="card">
+        <div>
+          <div class="card-icon">🕒</div>
+          <h3>Эфирные часы</h3>
+          <p>Интерактивные часы в стилистике телеканалов «Россия 1» и «Вести».</p>
+        </div>
+        <div class="card-link">Открыть раздел →</div>
+      </a>
+
+      <a href="#" class="card">
+        <div>
+          <div class="card-icon">📡</div>
+          <h3>Региональные ГТРК</h3>
+          <p>Оформление и логотипы региональных филиалов телерадиокомпании.</p>
+        </div>
+        <div class="card-link">Открыть раздел →</div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Фанатский проект · Размещено на GitHub Pages
+  </footer>
+
 </body>
 </html>
