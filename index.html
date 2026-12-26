@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Архив и проекты ВГТРК</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 64 64'><rect x='2' y='12' width='36' height='40' rx='6' fill='%231e78ff'/><rect x='42' y='12' width='20' height='40' rx='6' fill='%23e62e2e'/><text x='20' y='39' font-family='Arial' font-weight='bold' font-size='20' fill='white' text-anchor='middle'>ТВ</text></svg>">
   <style>
     :root {
       --bg-color: #0b0f19;
@@ -317,17 +318,3 @@
   <div class="modal" id="modal" onclick="if(event.target === this) closeModal()">
     <img id="modalImg" src="" alt="Просмотр">
     <div class="modal-actions">
-      <a id="downloadBtn" class="btn-download" href="" download>⬇ Скачать картинку</a>
-      <button class="btn-close" onclick="closeModal()">Закрыть</button>
-    </div>
-  </div>
-
-  <footer>
-    © 2026 Архив и проекты ВГТРК · GitHub Pages
-  </footer>
-
-  <script>
-    function filterItems(channel, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
